@@ -34,7 +34,6 @@ public:
         return (x_ == rhs.x_ && y_ == rhs.y_);
     }
 
-private:
     uint8_t x_;
     uint8_t y_;
 };
