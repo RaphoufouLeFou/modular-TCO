@@ -16,6 +16,18 @@ enum class DeviceType : uint8_t
     TCO,
 };
 
+enum Light : uint32_t
+{
+    NONE = 0,
+    RED = 0x00800000,
+    GREEN = 0x00400000,
+    WARN = 0x00080000,
+    WHITE = 0x00100000,
+    DEV30 = 0x00200000,
+    DEV60 = 0x00020000,
+    ID = 0x00040000,
+};
+
 enum class PacketType : uint8_t
 {
     // Broadacts from the Controller to the modules
@@ -48,9 +60,10 @@ enum class OrderType : uint8_t
                           // to tweak the brighness.
                           // set the rail switch motor rotation speed
                           // first 32 bits : brightness (0-255)
-    CHANGE_LIGHT, // request a light change. For this one, the packet value
-                  // is first 8 bits, signal ID next 8 bits, all lights
-                  // status final 16 bits : unused
+    CHANGE_LIGHT, // request a light change. For this one, packet value is
+                  // first 8 bits : signal ID
+                  // next 8 bits, all lights status
+                  // final 16 bits : unused
     SET_POWER_LEVEL // Set the power value of a power module
                     // first 16 bits : unused
                     // last 16 bits : power value

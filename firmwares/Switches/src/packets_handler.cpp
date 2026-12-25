@@ -13,9 +13,9 @@
 uint32_t UUID = 0;
 
 Motor motor;
-LightSignal signal0(18, 17, 16, 15, 14);
-LightSignal signal1(5, 6, 3, 19);
-LightSignal signal2(10, 8, 9, 7);
+LightSignal signal0{ 0, 0, true };
+LightSignal signal1{ 1, 5, false, 255, 100 };
+LightSignal signal2{ 2, 9, false };
 
 Motor *get_motor()
 {
@@ -74,9 +74,6 @@ void handle_assignment(PacketHeader header, uint8_t *packet_buffer,
     }
 
     id_ = p.NewModuleID;
-    signal0.set_id(id_ * 3 + 0);
-    signal1.set_id(id_ * 3 + 1);
-    signal2.set_id(id_ * 3 + 2);
 
     return_packet(StatusPacket{ StatusType::OK });
 }
@@ -114,10 +111,13 @@ void handle_order(PacketHeader header, uint8_t *packet_buffer,
         return_packet(StatusPacket{ motor.set_speed(p.OrderValue) });
         return;
     case OrderType::CHANGE_LIGHT:
-        signal0.set_signal_lights(p.OrderValue);
-        signal1.set_signal_lights(p.OrderValue);
-        signal2.set_signal_lights(p.OrderValue);
-        return_packet(StatusPacket{ StatusType::OK });
+        if (!signal0.set_signal_lights(p.OrderValue))
+            return_packet(StatusPacket{ StatusType::OK });
+        if (!signal1.set_signal_lights(p.OrderValue))
+            return_packet(StatusPacket{ StatusType::OK });
+        if (!signal2.set_signal_lights(p.OrderValue))
+            return_packet(StatusPacket{ StatusType::OK });
+        return_packet(StatusPacket{ StatusType::INVALID_ERROR });
         return;
     case OrderType::SET_LIGHT_BRIGHTNESS: // not implemented yet
     case OrderType::SET_POWER_LEVEL: // power modules only
