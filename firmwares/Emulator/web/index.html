@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TCO Émulateur</title>
+  <link rel="stylesheet" href="emulator.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="brand"><span class="mark">TCO</span>Émulateur</div>
+
+    <div class="group">
+      <button class="btn icon" id="run" title="Pause / lecture (espace)"></button>
+      <div class="seg" id="speed">
+        <button data-s="1" class="on">×1</button><button data-s="4">×4</button><button data-s="16">×16</button>
+      </div>
+      <button class="btn" id="step" title="Avancer de 100 ms">+100 ms</button>
+      <span class="clock" id="clock">00:00.0</span>
+    </div>
+
+    <div class="group">
+      <label class="toggle" title="Le contrôleur accepte les connexions du site"><input type="checkbox" id="wifi" checked><span>Wi-Fi</span></label>
+      <label class="toggle" title="Les chaînes TCO rapportent la carte. Sinon : carte par défaut"><input type="checkbox" id="chains" checked><span>Chaînes TCO</span></label>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="group">
+      <button class="btn" id="reboot" title="Redémarre le contrôleur (config et carte par défaut conservées)">Redémarrer le contrôleur</button>
+      <button class="btn" id="export">Exporter</button>
+      <label class="btn" title="Importer une sauvegarde">Importer<input type="file" id="import" accept="application/json" hidden></label>
+      <button class="btn danger" id="factory" title="Revient au plateau d'exemple">Exemple</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="world">
+      <div class="world-bar">
+        <div class="seg" id="tools">
+          <button data-t="panel" class="on" title="Appuyer sur les boutons du panneau">Panneau</button>
+          <button data-t="trains" title="Poser, choisir ou retirer des trains">Trains</button>
+          <button data-t="edit" title="Modifier les cases du panneau">Éditer</button>
+        </div>
+        <span class="hint" id="hint"></span>
+        <div class="spacer"></div>
+        <label class="toggle small"><input type="checkbox" id="show-ids"><span>IDs</span></label>
+      </div>
+      <div class="board-wrap" id="board-wrap">
+        <svg id="board" xmlns="http://www.w3.org/2000/svg">
+          <defs id="defs">
+            <pattern id="gridpat" width="100" height="100" patternUnits="userSpaceOnUse">
+              <path d="M100 0H0V100" fill="none" stroke-width="3"/>
+            </pattern>
+          </defs>
+          <rect id="area"/>
+          <g id="l-tiles"></g>
+          <rect id="seams" pointer-events="none"/>
+          <g id="l-trains"></g>
+          <g id="l-over"></g>
+        </svg>
+        <aside class="inspector" id="inspector" hidden></aside>
+      </div>
+
+      <div class="dock">
+        <div class="tabs" id="tabs">
+          <button data-p="devices" class="on">Appareils</button>
+          <button data-p="trains">Trains</button>
+          <button data-p="lib">Bibliothèque</button>
+          <button data-p="log">Journal</button>
+        </div>
+        <div class="pane" id="pane"></div>
+      </div>
+    </section>
+
+    <section class="phones">
+      <div class="phones-bar">
+        <span>Site web (fichiers du contrôleur)</span>
+        <div class="spacer"></div>
+        <button class="btn" id="add-phone">+ Téléphone</button>
+      </div>
+      <div class="phones-row" id="phones"></div>
+    </section>
+  </main>
+
+  <script src="emulator.js"></script>
+</body>
+</html>
