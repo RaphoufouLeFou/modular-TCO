@@ -5,6 +5,7 @@
 int main()
 {
     init();
+    analogReference(EXTERNAL);
 
     Serial.begin(9600);
 

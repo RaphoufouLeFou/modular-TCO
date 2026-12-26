@@ -144,6 +144,9 @@ StatusType Device::order(OrderType order, uint32_t OrderValue)
         ESP_LOGW(TAG, "Order %d for port %d failed (status %d)", (int)order,
                  port_, (int)status.Status);
     }
+
+    ESP_LOGW(TAG, "Order %d for port %d succeeded (status %d)", (int)order,
+             port_, (int)status.Status);
     return status.Status;
 }
 
