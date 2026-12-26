@@ -1,0 +1,23 @@
+#ifndef _TCO_LOGIC_H_
+#define _TCO_LOGIC_H_
+
+#include <vector>
+
+#include "power.hpp"
+#include "signal.hpp"
+#include "switch.hpp"
+class Logic
+{
+public:
+    static void Init();
+    static void Update();
+    static void ButtonPress(uint8_t tile_id);
+
+private:
+    std::vector<Signal *> signals_;
+    std::vector<Switch *> switches_;
+    std::vector<Detector *> detectors_;
+    std::vector<Power *> powers_;
+};
+
+#endif // _TCO_LOGIC_H_
