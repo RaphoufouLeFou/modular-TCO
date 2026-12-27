@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Circuits LGB</title>
+<meta name="claude:search" content="Circuits de trains LGB et leur pupitre de commande dans un seul site. Onglet Circuit : poser rails, aiguillages, feux, détecteurs, alimentations et décor, voir rouler les trains en 2D ou en 3D. Onglet TCO : dessiner un panneau de tuiles, le relier au circuit, puis appuyer sur ses boutons et voir ses lampes. Du code C++ compilé en WebAssembly commande les cartes simulées. Aussi : planificateur de voies, track planner, tableau de contrôle optique, émulateur.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/tco.css">
+</head>
+<body>
+<nav id="pages" aria-label="Onglets"></nav>
+
+<!-- onglet Circuit -->
+<div id="track" class="page">
+    <header id="menubar"></header>
+    <aside id="sidebar">
+        <nav id="tabs" role="tablist"></nav>
+        <div id="panel"></div>
+    </aside>
+    <main id="stage">
+        <svg id="plan" tabindex="0" aria-label="Plan du circuit"></svg>
+        <div id="hint" hidden></div>
+        <div id="zoombar">
+            <button id="zoom-out" title="Dézoomer">−</button>
+            <button id="zoom-fit" title="Tout voir (F)">Tout voir</button>
+            <button id="zoom-in" title="Zoomer">+</button>
+        </div>
+    </main>
+    <footer id="actionbar"></footer>
+</div>
+
+<!-- onglet TCO -->
+<div id="tco" class="page" hidden>
+    <header id="topbar" class="topbar"></header>
+    <aside id="sidebar-tco" class="sidebar" aria-label="Tuiles"></aside>
+    <main id="tco-main" class="main">
+        <section id="workspace" class="workspace"></section>
+    </main>
+    <footer id="bottombar" class="bottombar"></footer>
+    <div id="tco-toasts" class="toasts" aria-live="polite"></div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+
+<!-- coeur -->
+<script src="js/config.js"></script>
+<script src="js/core/app.js"></script>
+<script src="js/core/geometry.js"></script>
+<script src="js/core/solver.js"></script>
+<script src="js/core/model.js"></script>
+<script src="js/core/electric.js"></script>
+<script src="js/core/wiring.js"></script>
+<script src="js/core/trains.js"></script>
+<script src="js/core/checks.js"></script>
+<!-- materiel simule et pont vers le code C++ -->
+<script src="js/core/ports.js"></script>
+<script src="js/core/routes.js"></script>
+<script src="js/core/hardware.js"></script>
+<script src="js/core/points.js"></script>
+<script src="js/core/drive.js"></script>
+<script src="js/core/backend.js"></script>
+<script src="js/data/logic.js"></script>
+<script src="js/data/default.js"></script>
+<!-- interface -->
+<script src="js/ui/pages.js"></script>
+<script src="js/ui/dialog.js"></script>
+<script src="js/ui/draw.js"></script>
+<script src="js/ui/view.js"></script>
+<script src="js/ui/pointer.js"></script>
+<script src="js/ui/menubar.js"></script>
+<script src="js/ui/palette.js"></script>
+<script src="js/ui/actionbar.js"></script>
+<!-- fonctions : retirer une ligne retire la fonction -->
+<script src="js/features/trains.js"></script>
+<script src="js/features/boards.js"></script>
+<script src="js/features/live.js"></script>
+<script src="js/features/terrain.js"></script>
+<script src="js/features/problems.js"></script>
+<script src="js/features/files.js"></script>
+<script src="js/features/edit.js"></script>
+<script src="js/features/start.js"></script>
+<script src="js/features/examples.js"></script>
+<script src="js/features/catalog.js"></script>
+<script src="js/features/parts.js"></script>
+<script src="js/features/wires.js"></script>
+<script src="js/features/help.js"></script>
+<!-- vue 3D : ces huit lignes et js/lib se retirent ensemble -->
+<script src="js/data/signals.js"></script>
+<script src="js/solid/forge.js"></script>
+<script src="js/solid/track.js"></script>
+<script src="js/solid/things.js"></script>
+<script src="js/solid/points.js"></script>
+<script src="js/solid/cars.js"></script>
+<script src="js/solid/eye.js"></script>
+<script src="js/solid/scene.js"></script>
+<!-- panneau TCO -->
+<script src="js/tco/config.js"></script>
+<script src="js/tco/store.js"></script>
+<script src="js/tco/model.js"></script>
+<script src="js/tco/ui.js"></script>
+<script src="js/tco/dnd.js"></script>
+<script src="js/tco/keyboard.js"></script>
+<script src="js/tco/topbar.js"></script>
+<script src="js/tco/sidebar.js"></script>
+<script src="js/tco/workspace.js"></script>
+<script src="js/tco/bottombar.js"></script>
+<script src="js/tco/menus.js"></script>
+<script src="js/tco/board.js"></script>
+<script src="js/tco/autosave.js"></script>
+<script src="js/tco/history.js"></script>
+<script src="js/tco/project.js"></script>
+<script src="js/tco/grid-size.js"></script>
+<script src="js/tco/view.js"></script>
+<script src="js/tco/item-actions.js"></script>
+<script src="js/tco/addons.js"></script>
+<script src="js/tco/palette-tab.js"></script>
+<script src="js/tco/links.js"></script>
+<script src="js/tco/ids.js"></script>
+<script src="js/tco/scene-tab.js"></script>
+<script src="js/tco/running.js"></script>
+<script src="js/tco/zones.js"></script>
+<script src="js/tco/popup.js"></script>
+<script src="js/tco/help.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-17 -17 34 34" width="34" height="34">
+  <defs>
+    <radialGradient id="feu-rouge"><stop offset="0" stop-color="#9c1c16"/><stop offset="0.75" stop-color="#e2362d"/></radialGradient>
+    <radialGradient id="feu-vert"><stop offset="0" stop-color="#17702a"/><stop offset="0.75" stop-color="#34b84f"/></radialGradient>
+  </defs>
+  <rect x="-8" y="-15" width="16" height="30" rx="8" fill="#1b1b1b"/>
+  <circle cy="-7" r="5.5" fill="url(#feu-rouge)"/>
+  <circle cy="7" r="5.5" fill="url(#feu-vert)"/>
+</svg>

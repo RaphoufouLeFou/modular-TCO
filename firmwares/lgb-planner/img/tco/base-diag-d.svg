@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <rect width="100" height="100" fill="#dcdee1"/>
+  <clipPath id="c-dr"><rect width="100" height="100"/></clipPath>
+  <line x1="115" y1="35" x2="35" y2="115" stroke="#1b1b1b" stroke-width="11.314" clip-path="url(#c-dr)"/>
+  <rect x="-18" y="-2.8285" width="36" height="5.657" fill="#bfc2c6" transform="translate(75 75) rotate(-45)"/>
+</svg>
