@@ -35,6 +35,7 @@ public:
 
     void set_status(status s, deviation d);
     status get_status();
+    deviation get_deviation();
 
     void set_id(uint8_t id);
     uint8_t get_id();
@@ -44,13 +45,17 @@ public:
 
     void open();
     void close();
-    void Update();
+    inline bool is_opended()
+    {
+        return is_open_;
+    }
 
 private:
     status status_;
     deviation deviation_;
     uint8_t id_;
     Tile *tile_;
+    bool is_open_;
 };
 
 #endif // _SIGNAL_H_

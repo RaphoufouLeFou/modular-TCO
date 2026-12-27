@@ -13,6 +13,7 @@ class Itinary
 {
 public:
     static Itinary *plan(Pos start, Tile::Side start_side);
+    static Signal* get_next_signal(Tile* start, Tile::Side start_side, bool& has_diversion);
 
     const std::vector<Tile *> &get_tiles();
 

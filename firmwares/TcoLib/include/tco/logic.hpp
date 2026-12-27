@@ -9,9 +9,11 @@
 class Logic
 {
 public:
-    static void Init();
+    static void Init(int signals = 12, int switches = 4, int detectors = 30, int powerModules = 5);
     static void Update();
     static void ButtonPress(uint8_t tile_id);
+
+    static void UpdateSignal(Signal* s);
 
 private:
     std::vector<Signal *> signals_;

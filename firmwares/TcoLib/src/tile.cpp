@@ -83,13 +83,18 @@ uint8_t Tile::get_track_sides() const
     return res;
 }
 
-Side Tile::get_exit(Side entry, Switch::Position p) const
+Side Tile::get_exit(Side entry) const
 {
     if (entry == Side::None)
     {
         return Side::None;
     }
 
+    Switch::position p = Switch::position::UNKNOWN;
+    if (switch_)
+    {
+        p = get_position();
+    }
     const uint8_t turns = get_quarter_turns();
     const Side e = rotate(entry, (4 - turns) & 0x03); // tile frame
     Side res = Side::None;
@@ -115,15 +120,19 @@ Side Tile::get_exit(Side entry, Switch::Position p) const
     case Type::Switch:
     case Type::Switch_Mirror: {
         const Side branch = type_ == Type::Switch ? Side::North : Side::South;
-        if (e == Side::West || e == branch)
+        if (e == Side::West && p == Switch::position::PLUS)
         {
-            res = Side::East; // always back to the points
+            res = Side::East;
         }
-        else if (e == Side::East && p == Switch::Position::Straight)
+        if (e == branch && p == Switch::position::MINUS)
+        {
+            res = Side::East;
+        }
+        else if (e == Side::East && p == Switch::position::PLUS)
         {
             res = Side::West;
         }
-        else if (e == Side::East && p == Switch::Position::Diverging)
+        else if (e == Side::East && p == Switch::position::MINUS)
         {
             res = branch;
         }
@@ -160,4 +169,14 @@ uint16_t Tile::get_lights_state() const
         res |= (((uint16_t)addons_[i].get_aspect() & 0x03) << (4 + 2 * i));
     }
     return res;
+}
+
+Light Tile::get_light() const
+{
+    return light_;
+}
+
+void Tile::set_light(Light l)
+{
+    light_ = l;
 }

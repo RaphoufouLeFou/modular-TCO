@@ -132,7 +132,7 @@ private:
     Orientation orientation_;
     uint8_t zone_;
 
-    Light lights_[3];
+    Light light_;
 
     Switch *switch_;
     Button *button_;
