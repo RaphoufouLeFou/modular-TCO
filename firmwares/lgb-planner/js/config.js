@@ -6,6 +6,12 @@ const CONFIG = {
     storage_key: 'lgb-planner',
     terrain: { width: 8000, height: 5000 },
 
+    // ports du controleur, par genre de carte. 12 et 13 : TCO et autres
+    ports: {
+        module: { first: 0, count: 6 },
+        motor: { first: 6, count: 6 }
+    },
+
     settings: {
         max_angle: 3.5,      // angle max accepte par joint (3,2 mesures)
         max_gap: 1.5,        // jeu max accepte par joint

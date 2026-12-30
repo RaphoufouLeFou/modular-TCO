@@ -4,6 +4,9 @@
 #include <stdint.h>
 
 #include "config.hpp"
+#include "tile.hpp"
+
+class Tile;
 
 class Switch
 {
@@ -33,10 +36,17 @@ public:
     void set_locked(bool locked);
     bool is_locked();
 
+    void set_tile(Tile *tile);
+    Tile *get_tile();
+
+    // true if order is success
+    bool switch_position();
+
 private:
     bool locked_;
-    position position_;
+    position position_ = position::PLUS;
     uint8_t id_;
+    Tile *tile_ = nullptr;
 };
 
 #endif // _SWITCH_H_

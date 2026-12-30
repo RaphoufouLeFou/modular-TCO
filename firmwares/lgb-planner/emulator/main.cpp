@@ -11,15 +11,18 @@
 // half speed
 #define START_LEVEL 16000
 
-// see Tco::Light and Tco::Aspect
+// see Emu::set_tile_lights()
 #define TILE_RED 1
 #define TILE_YELLOW 3
 #define ASPECT_RED 1
 #define ASPECT_GREEN 2
 
-// see Tco::Tile::Type
+// see Tile::Type
 #define TILE_SWITCH 3
 #define TILE_SWITCH_MIRROR 4
+
+// see Tile::get_as_compressed()
+#define BUTTON_GREEN 1
 
 static uint32_t tiles[255];
 static size_t tile_count = 0;
@@ -32,6 +35,18 @@ static bool is_open(uint8_t port, uint8_t signal)
 static void set_signal(uint8_t port, uint8_t signal, bool open)
 {
     Emu::set_lights(port, signal, open ? GREEN | WHITE : RED);
+}
+
+static uint8_t get_button(uint8_t tile_ID)
+{
+    for (size_t i = 0; i < tile_count; i++)
+    {
+        if (tiles[i] >> 24 == tile_ID)
+        {
+            return (tiles[i] >> 16) & 0x03;
+        }
+    }
+    return 0;
 }
 
 static uint16_t get_tile_lights(uint32_t tile)
@@ -53,15 +68,11 @@ static uint16_t get_tile_lights(uint32_t tile)
     }
 
     uint16_t res = l1 | l2 << 2;
-    for (uint8_t c = 0; c < 4; c++)
+    const uint8_t port = Emu::get_signal_port(id);
+    if (port != UINT8_ERROR)
     {
-        const uint8_t port = Emu::get_signal_port(id, c);
-        if (port != UINT8_ERROR)
-        {
-            const uint8_t signal = Emu::get_signal_number(id, c);
-            res |= (is_open(port, signal) ? ASPECT_GREEN : ASPECT_RED)
-                << (4 + 2 * c);
-        }
+        const uint8_t signal = Emu::get_signal_number(id);
+        res |= (is_open(port, signal) ? ASPECT_GREEN : ASPECT_RED) << 4;
     }
     return res;
 }
@@ -97,7 +108,7 @@ void loop(uint32_t /* now_ms */)
     }
 }
 
-void on_button(uint8_t tile_ID, uint8_t corner, bool pressed)
+void on_button(uint8_t tile_ID, bool pressed)
 {
     if (!pressed)
     {
@@ -105,18 +116,15 @@ void on_button(uint8_t tile_ID, uint8_t corner, bool pressed)
     }
 
     // a green button is on the same tile as its signal
-    for (uint8_t c = 0; c < 4; c++)
+    uint8_t port = Emu::get_signal_port(tile_ID);
+    if (get_button(tile_ID) == BUTTON_GREEN && port != UINT8_ERROR)
     {
-        const uint8_t port = Emu::get_signal_port(tile_ID, c);
-        if (c != corner && port != UINT8_ERROR)
-        {
-            const uint8_t signal = Emu::get_signal_number(tile_ID, c);
-            set_signal(port, signal, !is_open(port, signal));
-            return;
-        }
+        const uint8_t signal = Emu::get_signal_number(tile_ID);
+        set_signal(port, signal, !is_open(port, signal));
+        return;
     }
 
-    const uint8_t port = Emu::get_switch_port(tile_ID);
+    port = Emu::get_switch_port(tile_ID);
     if (port == UINT8_ERROR)
     {
         Emu::log("tile %u: button without link", (unsigned)tile_ID);

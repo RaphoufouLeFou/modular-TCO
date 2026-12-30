@@ -12,17 +12,12 @@
 #include "signal.hpp"
 #include "switch.hpp"
 
+class Signal;
+class Switch;
+
 class Tile
 {
 public:
-    enum class Side : uint8_t
-    {
-        North = 0,
-        East,
-        South,
-        West,
-        None,
-    };
 
     enum class Light
     {
@@ -109,18 +104,26 @@ public:
     Corner get_board_corner(Corner c) const; // where the corner is drawn
 
     // config
-    uint8_t get_zone() const; // power module port
+    uint8_t get_zone() const;
     void set_zone(uint8_t zone);
 
     Switch *get_switch() const;
     void set_switch(Switch *s);
 
     Signal *get_signal() const;
-    void set_signal(Signal l);
+    void set_signal(Signal *s);
 
-    bool signal_applies() const;
+    bool is_reserved() const;
+    void set_reserved(bool reserved);
+
+    bool signal_applies(Side exit_side) const;
     Side get_signal_exit_side() const;
-    void set_signal_exit_side(Side l);
+    void set_signal_exit_side(Side s);
+
+    const Button *get_button() const;
+    Button *get_button();
+
+    void Update();
 
     Light get_light() const;
     void set_light(Light l);
@@ -131,13 +134,14 @@ private:
     Pos pos_;
     Orientation orientation_;
     uint8_t zone_;
+    bool reserved_ = false;
 
     Light light_;
 
     Switch *switch_;
-    Button *button_;
+    Button button_;
     Signal *signal_;
-    Side signal_exit_side;
+    Side signal_exit_side_;
 };
 
 #endif // _TILE_H_

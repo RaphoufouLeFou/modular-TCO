@@ -26,7 +26,10 @@ Tco.module({
       const ok = App.store.commit("Poser l'addon", (d) => {
         let n = 0;
         for (const it of M.itemsByUids(d, uids)) {
-          const free = M.slotsFor(a.id).find((k) => !(it.addons || {})[k]);
+          // remplace le bouton ou le feu déjà là, sinon premier coin libre
+          const on = it.addons || {};
+          const free = M.slotsFor(a.id).find((k) => M.sameKind(on[k], a.id)) ??
+            M.slotsFor(a.id).find((k) => !on[k]);
           if (free && M.mutate.setAddon(d, [it.uid], free, a.id)) n++;
         }
         return n > 0;

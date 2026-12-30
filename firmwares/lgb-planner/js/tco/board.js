@@ -1,17 +1,16 @@
 // Du panneau dessine vers les formats de TcoLib : mot de 32 bits de
-// Tile::get_as_compressed(), configuration "cfg" v2 et liens de chaque tuile.
+// Tile::get_as_compressed(), configuration "cfg" v3 et liens de chaque tuile.
 // Cotes : 0 nord, 1 est, 2 sud, 3 ouest.
 
 Tco.board = {
-    // tuile du dessin : type de TcoLib et quarts de tour pour s'y ramener.
-    // 5 n'existe pas encore dans Tile::Type : c'est la prochaine valeur libre
+    // tuile du dessin : type de TcoLib et quarts de tour pour s'y ramener
     types: {
         1: { type: 0, turn: 0, sides: [] },
         2: { type: 1, turn: 0, sides: [3, 1] },
         3: { type: 1, turn: 1, sides: [0, 2] },
         4: { type: 2, turn: 2, sides: [3, 2] },
         5: { type: 2, turn: 1, sides: [1, 2] },
-        6: { type: 5, turn: 0, sides: [3, 2, 1], missing: true },
+        6: { type: 5, turn: 0, sides: [3, 2, 1] },
         7: { type: 3, turn: 2, sides: [3, 1, 2] },
         8: { type: 4, turn: 0, sides: [3, 1, 2] },
         9: { type: 4, turn: 1, sides: [0, 2, 3] },
@@ -19,8 +18,6 @@ Tco.board = {
     },
     // orientation de TcoLib (nord, sud, est, ouest) par quart de tour
     facing: [0, 2, 1, 3],
-    // coins dans le sens horaire vers l'ordre des bits (hd, hg, bd, bg)
-    corners: [1, 0, 2, 3],
     // cote ou va le train protege par un feu (du vert vers le rouge)
     signal_side: { 3: 3, 4: 1, 5: 2, 6: 0 },
 
@@ -41,28 +38,49 @@ Tco.board = {
         return this.kind(it.id).sides.map(s => (s + it.rot / 90) & 3);
     },
 
-    // coin 1 ou 3 du dessin vers Tile::Corner, et retour
-    corner(it, slot)
+    // quarts de tour de la tuile de TcoLib, et cote du tableau vu par elle
+    turns(it)
     {
-        const i = Number(slot) === 1 ? 0 : 1;
-        return this.corners[(i - this.kind(it.id).turn) & 3];
+        return (this.kind(it.id).turn + it.rot / 90) & 3;
     },
 
-    slot(it, corner)
+    tile_side(it, side)
     {
-        return ['1', '3'].find(s => this.corner(it, s) === corner);
+        return (side - this.turns(it)) & 3;
     },
 
-    addon_type: addon => addon === 1 ? 3 : addon === 2 ? 2 : addon ? 1 : 0,
+    // sorties possibles d'un feu : l'ouest ou l'est de sa tuile
+    exits(it)
+    {
+        return [0, 1, 2, 3].filter(s => this.tile_side(it, s) % 2 &&
+            (!this.is_track(it) || this.sides(it).includes(s)));
+    },
 
+    // coin du dessin ou est le feu ou le bouton : un seul de chaque
+    signal_slot(it)
+    {
+        return ['1', '3'].find(s => this.is_signal(it.addons?.[s]));
+    },
+
+    button_slot(it)
+    {
+        return ['1', '3'].find(s => it.addons?.[s] > 0 &&
+                                    !this.is_signal(it.addons[s]));
+    },
+
+    // iiiiiiii tttt ss bb 0000 oo xxxx yyyy 00
+    // s : 0 sans feu, 1 sort a l'ouest de la tuile, 2 a l'est.
+    // b : 1 vert, 2 noir
     word(it)
     {
-        const { type, turn } = this.kind(it.id);
-        let w = (it.tid << 24 | type << 20 | it.x << 6 | it.y << 2 |
-                 this.facing[(turn + it.rot / 90) & 3] << 10) >>> 0;
-        for (const [slot, addon] of Object.entries(it.addons || {}))
-            w |= this.addon_type(addon) << (18 - 2 * this.corner(it, slot));
-        return w >>> 0;
+        const { type } = this.kind(it.id), turns = this.turns(it);
+        const sig = this.signal_slot(it), btn = this.button_slot(it);
+        const signal = sig ? { 3: 1, 1: 2 }[
+            this.tile_side(it, this.direction(it, sig))] || 0 : 0;
+        const button = btn ? { 1: 2, 2: 1 }[it.addons[btn]] : 0;
+        return (it.tid << 24 | type << 20 | signal << 18 | button << 16 |
+                this.facing[turns] << 10 |
+                it.x << 6 | it.y << 2) >>> 0;
     },
 
     words()
@@ -178,13 +196,14 @@ Tco.board = {
 
     // ---- numeros uniques ----
 
-    // par defaut : port x 3 + feu, port x 6 + capteur
+    // par defaut : rang de la carte x 3 + feu, ou x 6 + capteur
     step: { signal: 3, detector: 6 },
 
     id_of(kind, port, number)
     {
         return Tco.store.get().ids[kind][`${port}.${number}`] ??
-            Math.min(254, port * this.step[kind] + number);
+            Math.min(254, Math.abs(port - CONFIG.ports[kind === 'signal'
+                ? 'motor' : 'module'].first) * this.step[kind] + number);
     },
 
     // feux ou capteurs branches : { kind, id, port, number, equip, part }
@@ -259,18 +278,10 @@ Tco.board = {
         const tiles = this.tiles().map(it =>
         {
             const link = it.link || {}, o = { id: it.tid };
-            const a = [-1, -1, -1, -1], sd = [-1, -1, -1, -1];
-            for (const slot of Object.keys(it.addons || {}))
-            {
-                const c = this.corner(it, slot);
-                a[c] = link.btn?.[slot] ?? -1;
-                if (!this.is_signal(it.addons[slot])) continue;
-                sd[c] = this.direction(it, slot);
-                a[c] = link.sig?.[slot]
-                    ? this.id_of('signal', ...link.sig[slot]) : -1;
-            }
-            if (a.some(v => v >= 0)) o.a = a;
-            if (sd.some(v => v >= 0)) o.sd = sd;
+            const sig = link.sig?.[this.signal_slot(it)];
+            const btn = link.btn?.[this.button_slot(it)];
+            if (sig) o.sig = this.id_of('signal', ...sig);
+            if (btn !== undefined) o.btn = btn;
             if (this.is_switch(it) && link.sw !== undefined) o.sw = link.sw;
             if (this.is_track(it) && this.power(it) !== undefined)
                 o.z = this.power(it);
@@ -281,12 +292,12 @@ Tco.board = {
             .map(([a, b]) => [a.tid, b.tid].sort((x, y) => x - y));
         const slots = kind => this.slots(kind).map(
             s => [s.id, s.port, s.number]);
-        return JSON.stringify({ t: 'cfg', v: 2, tiles, cuts,
+        return JSON.stringify({ t: 'cfg', v: 3, tiles, cuts,
             signals: slots('signal'), detectors: slots('detector'),
             paths: this.paths(), routes: this.routes() });
     },
 
-    link(what, tid, corner)
+    link(what, tid, number)
     {
         // 4 et 5 : port et numero vers identifiant, 6 a 9 : l'inverse
         if (what >= 4)
@@ -294,7 +305,7 @@ Tco.board = {
             const kind = [4, 6, 7].includes(what) ? 'signal' : 'detector';
             const slots = this.slots(kind);
             if (what < 6) return slots.find(
-                s => s.port === tid && s.number === corner)?.id;
+                s => s.port === tid && s.number === number)?.id;
             const s = slots.find(o => o.id === tid);
             return what % 2 ? s?.number : s?.port;
         }
@@ -302,9 +313,7 @@ Tco.board = {
         if (!it) return null;
         if (what === 0) return this.is_switch(it) ? link?.sw : null;
         if (what === 1) return this.is_track(it) ? this.power(it) : null;
-        const slot = this.slot(it, corner);
-        if (!this.is_signal(it.addons?.[slot])) return null;
-        return link?.sig?.[slot]?.[what - 2];
+        return link?.sig?.[this.signal_slot(it)]?.[what - 2];
     },
 
     // ce qui empeche le panneau de marcher : [{ text, uid }]
@@ -313,12 +322,6 @@ Tco.board = {
         const out = [], sigs = new Map(), sws = new Map();
         const add = (it, text) => out.push({ uid: it.uid, text:
             `Tuile ${it.tid} : ${text}` });
-        const crossings = this.tiles().filter(
-            it => this.kind(it.id).missing);
-        if (crossings.length)
-            out.push({ uid: crossings[0].uid, text: 'Croisement (tuiles ' +
-                crossings.map(it => it.tid).join(' et ') + ') : TcoLib ne ' +
-                'connaît pas encore cette tuile.' });
         for (const it of this.tiles())
         {
             const link = it.link || {};
@@ -338,9 +341,9 @@ Tco.board = {
             {
                 if (!this.is_signal(addon)) continue;
                 const sig = link.sig?.[slot];
-                if (this.is_track(it) && !this.sides(it).includes(
-                    this.direction(it, slot)))
-                    add(it, 'le sens du feu ne suit pas la voie.');
+                if (!this.exits(it).includes(this.direction(it, slot)))
+                    add(it, 'un feu sort par l\'ouest ou l\'est de sa ' +
+                        'tuile, pas par ce côté.');
                 if (!sig) add(it, 'feu sans lien.');
                 else if (!this.signal(sig))
                     add(it, `pas de feu ${sig[1]} sur le port ${sig[0]}.`);

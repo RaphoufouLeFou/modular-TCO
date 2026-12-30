@@ -146,6 +146,22 @@ Checks.rules.push(({ state, wiring, add }) =>
         `${modules.length} module(s).`, [], Model.equip_pose(sensors[0]));
 });
 
+// ports du controleur
+Checks.rules.push(({ add }) =>
+{
+    const names = { motor: 'moteurs', module: 'alimentations' };
+    for (const kind of Object.keys(names))
+    {
+        const { first, count } = CONFIG.ports[kind];
+        const bad = Ports.boards().filter(
+            e => Ports.kind(e) === kind && !Ports.fits(e));
+        if (bad.length)
+            add('warn', `Port ${bad.map(e => e.port).join(', ')} : les ` +
+                `${count} ports des ${names[kind]} vont de ${first} à ` +
+                `${first + count - 1}.`, [], Model.equip_pose(bad[0]));
+    }
+});
+
 // contraintes sur les joints
 Checks.rules.push(({ state, add }) =>
 {

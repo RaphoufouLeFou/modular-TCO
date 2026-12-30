@@ -5,7 +5,7 @@
 #include <stdint.h>
 
 #include "config.hpp"
-#include "tile.hpp"
+#include "utils.hpp"
 
 class Pos
 {
@@ -43,17 +43,17 @@ public:
     }
 
     // neighbour position, may be off the board
-    Pos next(Tile::Side s) const
+    Pos next(Side s) const
     {
         switch (s)
         {
-        case Tile::Side::North:
+        case Side::North:
             return Pos(x_, y_ - 1);
-        case Tile::Side::East:
+        case Side::East:
             return Pos(x_ + 1, y_);
-        case Tile::Side::South:
+        case Side::South:
             return Pos(x_, y_ + 1);
-        case Tile::Side::West:
+        case Side::West:
             return Pos(x_ - 1, y_);
         default:
             return *this;

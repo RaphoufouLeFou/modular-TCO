@@ -18,7 +18,7 @@ EMU_IMPORT(fetch) int js_fetch(int port, int fetch, int value);
 EMU_IMPORT(tile_lights) void js_tile_lights(int tile_ID, int state);
 EMU_IMPORT(board) int js_board(uint32_t *tiles, int max);
 EMU_IMPORT(config) int js_config(char *json, int max);
-EMU_IMPORT(link) int js_link(int what, int tile_ID, int corner);
+EMU_IMPORT(link) int js_link(int what, int ID, int number);
 EMU_IMPORT(log) void js_log(const char *text, int len);
 
 // values of "what" for js_link()
@@ -38,9 +38,9 @@ enum class LinkType : uint8_t
     DETECTOR_ID_NUMBER,
 };
 
-static uint8_t get_link(LinkType what, uint8_t tile_ID, uint8_t corner = 0)
+static uint8_t get_link(LinkType what, uint8_t ID, uint8_t number = 0)
 {
-    return js_link((int)what, tile_ID, corner);
+    return js_link((int)what, ID, number);
 }
 
 // last lights sent to each signal, a CHANGE_LIGHT order sets them all
@@ -174,14 +174,14 @@ namespace Emu
         return get_link(LinkType::POWER_PORT, tile_ID);
     }
 
-    uint8_t get_signal_port(uint8_t tile_ID, uint8_t corner)
+    uint8_t get_signal_port(uint8_t tile_ID)
     {
-        return get_link(LinkType::SIGNAL_PORT, tile_ID, corner);
+        return get_link(LinkType::SIGNAL_PORT, tile_ID);
     }
 
-    uint8_t get_signal_number(uint8_t tile_ID, uint8_t corner)
+    uint8_t get_signal_number(uint8_t tile_ID)
     {
-        return get_link(LinkType::SIGNAL_NUMBER, tile_ID, corner);
+        return get_link(LinkType::SIGNAL_NUMBER, tile_ID);
     }
 
     void log(const char *format, ...)
@@ -209,7 +209,7 @@ EMU_EXPORT(emu_loop) void emu_loop(uint32_t now_ms)
     loop(now_ms);
 }
 
-EMU_EXPORT(emu_button) void emu_button(int tile_ID, int corner, int pressed)
+EMU_EXPORT(emu_button) void emu_button(int tile_ID, int pressed)
 {
-    on_button(tile_ID, corner, pressed != 0);
+    on_button(tile_ID, pressed != 0);
 }

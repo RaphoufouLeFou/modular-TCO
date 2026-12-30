@@ -1,17 +1,27 @@
 #include "tco/tile.hpp"
 
+#include "tco/board.hpp"
+
 Tile::Tile(uint32_t compressed)
-{}
+    : zone_(UINT8_ERROR)
+    , light_(Light::Off)
+    , switch_(nullptr)
+    , signal_(nullptr)
+{
+    set_from_compressed(compressed);
+}
 
 uint32_t Tile::get_as_compressed() const
 {
+    const uint8_t signal = signal_exit_side_ == Side::West ? 1
+        : signal_exit_side_ == Side::East                  ? 2
+                                                           : 0;
+
     uint32_t res = 0;
-    res |= ((uint32_t)ID_ << 24);
+    res |= ((uint32_t)id_ << 24);
     res |= (((uint32_t)type_ & 0x0F) << 20);
-    res |= (((uint32_t)addons_[0].get_type() & 0x03) << 18);
-    res |= (((uint32_t)addons_[1].get_type() & 0x03) << 16);
-    res |= (((uint32_t)addons_[2].get_type() & 0x03) << 14);
-    res |= (((uint32_t)addons_[3].get_type() & 0x03) << 12);
+    res |= (((uint32_t)signal & 0x03) << 18);
+    res |= (((uint32_t)button_.get_type() & 0x03) << 16);
     res |= (((uint32_t)orientation_ & 0x03) << 10);
     res |= (((uint32_t)pos_.x_ & 0x0F) << 6);
     res |= (((uint32_t)pos_.y_ & 0x0F) << 2);
@@ -20,15 +30,14 @@ uint32_t Tile::get_as_compressed() const
 
 void Tile::set_from_compressed(uint32_t c)
 {
-    ID_ = ((c >> 24) & 0xFF);
+    const uint8_t signal = (c >> 18) & 0x03;
+
+    id_ = (c >> 24) & 0xFF;
     type_ = (Type)((c >> 20) & 0x0F);
-    for (uint8_t i = 0; i < 4; i++)
-    {
-        const AddOn old = addons_[i];
-        addons_[i] =
-            AddOn((AddOn::Type)((c >> (18 - 2 * i)) & 0x03), old.get_id());
-        addons_[i].set_direction(old.get_direction());
-    }
+    signal_exit_side_ = signal == 1 ? Side::West
+        : signal == 2               ? Side::East
+                                    : Side::None;
+    button_.set_type((Button::Type)((c >> 16) & 0x03));
     orientation_ = (Orientation)((c >> 10) & 0x03);
     pos_ = Pos((c >> 6) & 0x0F, (c >> 2) & 0x0F);
 }
@@ -68,6 +77,9 @@ uint8_t Tile::get_track_sides() const
         base =
             side_bit(Side::West) | side_bit(Side::East) | side_bit(Side::South);
         break;
+    case Type::Crossing:
+        base = side_bit(Side::West) | side_bit(Side::East) | side_bit(Side::South);
+        break;
     default:
         break;
     }
@@ -93,7 +105,7 @@ Side Tile::get_exit(Side entry) const
     Switch::position p = Switch::position::UNKNOWN;
     if (switch_)
     {
-        p = get_position();
+        p = switch_->get_position();
     }
     const uint8_t turns = get_quarter_turns();
     const Side e = rotate(entry, (4 - turns) & 0x03); // tile frame
@@ -159,19 +171,49 @@ Tile::Corner Tile::get_board_corner(Corner c) const
     return order[(i + get_quarter_turns()) & 0x03];
 }
 
-uint16_t Tile::get_lights_state() const
+uint8_t Tile::get_zone() const
 {
-    uint16_t res = 0;
-    res |= ((uint16_t)lights_[0] & 0x03);
-    res |= (((uint16_t)lights_[1] & 0x03) << 2);
-    for (uint8_t i = 0; i < 4; i++)
-    {
-        res |= (((uint16_t)addons_[i].get_aspect() & 0x03) << (4 + 2 * i));
-    }
-    return res;
+    return zone_;
+}
+void Tile::set_zone(uint8_t zone)
+{
+    zone_ = zone;
 }
 
-Light Tile::get_light() const
+Switch *Tile::get_switch() const
+{
+    return switch_;
+}
+void Tile::set_switch(Switch *s)
+{
+    switch_ = s;
+}
+
+Signal *Tile::get_signal() const
+{
+    return signal_;
+}
+void Tile::set_signal(Signal* s)
+{
+    signal_ = s;
+}
+
+bool Tile::signal_applies(Side exit_side) const
+{
+    return exit_side == get_signal_exit_side();
+}
+
+Side Tile::get_signal_exit_side() const
+{
+    return rotate(signal_exit_side_, get_quarter_turns());;
+}
+
+void Tile::set_signal_exit_side(Side s)
+{
+    signal_exit_side_ = s;
+}
+
+Tile::Light Tile::get_light() const
 {
     return light_;
 }
@@ -179,4 +221,48 @@ Light Tile::get_light() const
 void Tile::set_light(Light l)
 {
     light_ = l;
+}
+
+bool Tile::is_reserved() const
+{
+    return reserved_;
+}
+void Tile::set_reserved(bool reserved)
+{
+    reserved_ = reserved;
+}
+
+Button *Tile::get_button()
+{
+    return &button_;
+}
+
+const Button *Tile::get_button() const
+{
+    return &button_;
+}
+
+void Tile::Update()
+{
+    if (Board::is_zone_occupied(zone_))
+    {
+        light_ = Light::Red;
+        return;
+    }
+    else if (light_ != Light::White)
+    {
+        light_ = Light::Off;
+    }
+    if (!switch_)
+    {
+        return;
+    }
+    auto p = switch_->get_position();
+    if(p == Switch::position::PLUS || p == Switch::position::MINUS)
+    {
+        if (light_ != Light::White)
+        {
+            light_ = Light::Yellow;
+        }
+    }
 }

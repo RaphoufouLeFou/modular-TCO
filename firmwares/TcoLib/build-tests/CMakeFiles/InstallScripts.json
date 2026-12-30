@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

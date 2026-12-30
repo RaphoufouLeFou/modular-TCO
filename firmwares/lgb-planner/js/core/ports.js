@@ -3,7 +3,7 @@
 // puis gardes : le TCO et le code C++ s'en servent.
 
 const Ports = {
-    max: 16,             // sorties du multiplexeur
+    max: 14,             // sorties du multiplexeur
 
     kind: e => Model.def(e.ref)?.kind,
 
@@ -13,6 +13,44 @@ const Ports = {
         return App.state.equips.filter(
             e => ['motor', 'module'].includes(this.kind(e)));
     },
+
+    // premier port libre pour ce genre de carte ; au-dela de 14 si c'est plein
+    free(kind, taken)
+    {
+        const { first, count } = CONFIG.ports[kind];
+        for (let n = first; n < first + count; n++)
+            if (!taken.has(n)) return n;
+        let n = this.max;
+        while (taken.has(n)) n++;
+        return n;
+    },
+
+    fits(e)
+    {
+        const { first, count } = CONFIG.ports[this.kind(e)];
+        return e.port >= first && e.port < first + count;
+    },
+
+    // anciens projets : moteurs puis alimentations a partir de 0. Renvoie
+    // la table ancien port vers nouveau, gardee pour les anciens panneaux
+    renumber()
+    {
+        const moved = {}, taken = new Set();
+        for (const kind of ['module', 'motor'])
+            for (const e of this.boards()
+                .filter(b => this.kind(b) === kind && Number.isInteger(b.port))
+                .sort((a, b) => a.port - b.port))
+            {
+                const port = this.free(kind, taken);
+                taken.add(port);
+                moved[e.port] = port;
+                e.port = port;
+            }
+        return moved;
+    },
+
+    // nouveau numero d'un port lu dans un ancien panneau
+    moved: port => App.state?.moved_ports?.[port] ?? port,
 
     at(port)
     {
@@ -28,12 +66,6 @@ const Ports = {
     sync()
     {
         const taken = new Set();
-        const free = () =>
-        {
-            let n = 0;
-            while (taken.has(n)) n++;
-            return n;
-        };
         const boards = this.boards();
         for (const e of boards)
             if (!Number.isInteger(e.port) || taken.has(e.port)) e.port = null;
@@ -42,7 +74,7 @@ const Ports = {
         for (const kind of ['motor', 'module'])
             for (const e of boards)
                 if (e.port === null && this.kind(e) === kind)
-                    taken.add(e.port = free());
+                    taken.add(e.port = this.free(kind, taken));
 
         const { host } = Wiring.compute(), used = new Map();
         const claim = (e, key, first, list, size = 1) =>

@@ -33,10 +33,6 @@ namespace Tco
         None,
     };
 
-    inline uint8_t side_bit(Side s)
-    {
-        return s == Side::None ? 0 : (1 << (uint8_t)s);
-    }
 
     enum class Aspect : uint8_t
     {

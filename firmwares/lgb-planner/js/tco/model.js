@@ -49,13 +49,17 @@
   /** Coins autorisés pour un addon (tous si non précisé). */
   const slotsFor = (addonId) => slotKeys.filter((k) => addonAllowed(addonId, k));
 
-  /** Copie propre : seulement des coins valides avec des addons connus. */
+  /** Bouton (1, 2) ou feu (3 à 6) : une tuile porte au plus un de chaque. */
+  const sameKind = (a, b) => a > 0 && b > 0 && (a <= 2) === (b <= 2);
+
+  /** Copie propre : coins valides, addons connus, un feu et un bouton au plus. */
   function cleanAddons(raw, report) {
     const out = {};
     if (!raw || typeof raw !== 'object') return out;
     for (const [slot, value] of Object.entries(raw)) {
       const id = Number(value);
-      if (addonAllowed(id, slot)) out[slot] = id;
+      const twin = Object.values(out).some((o) => sameKind(o, id));
+      if (addonAllowed(id, slot) && !twin) out[slot] = id;
       else if (report) report.addons++;
     }
     return out;
@@ -90,30 +94,33 @@
   const cutKey = (a, b) => (a < b ? `${a}-${b}` : `${b}-${a}`);
 
   /** Numéros uniques valides seulement. */
-  function cleanIds(raw) {
+  function cleanIds(raw, port = (p) => p) {
     const out = { signal: {}, detector: {} };
     for (const kind of Object.keys(out)) {
       for (const [k, v] of Object.entries(raw?.[kind] || {})) {
-        if (/^\d+\.\d+$/.test(k) && Number.isInteger(v) && v >= 0 && v < 255) out[kind][k] = v;
+        if (/^\d+\.\d+$/.test(k) && Number.isInteger(v) && v >= 0 && v < 255) {
+          const [p, n] = k.split('.').map(Number);
+          out[kind][`${port(p)}.${n}`] = v;
+        }
       }
     }
     return out;
   }
 
   /** Liens vers le matériel : { sw, pw, sig: { coin: [port, feu] }, btn: { coin: id }, det: [[port, a, b]] } */
-  function cleanLink(raw) {
+  function cleanLink(raw, port = (p) => p) {
     const out = {};
     const num = (v) => Number.isInteger(v) && v >= 0 && v < 255;
     if (!raw || typeof raw !== 'object') return out;
-    if (num(raw.sw)) out.sw = raw.sw;
-    if (num(raw.pw)) out.pw = raw.pw;
+    if (num(raw.sw)) out.sw = port(raw.sw);
+    if (num(raw.pw)) out.pw = port(raw.pw);
     for (const k of slotKeys) {
       const s = raw.sig?.[k];
-      if (Array.isArray(s) && num(s[0]) && num(s[1])) (out.sig ||= {})[k] = [s[0], s[1]];
+      if (Array.isArray(s) && num(s[0]) && num(s[1])) (out.sig ||= {})[k] = [port(s[0]), s[1]];
       if (num(raw.btn?.[k])) (out.btn ||= {})[k] = raw.btn[k];
     }
     const det = Array.isArray(raw.det) ? raw.det.filter((d) => Array.isArray(d) && num(d[0]) && num(d[1])) : [];
-    if (det.length) out.det = det.map((d) => [d[0], d[1], num(d[2]) ? d[2] : null]);
+    if (det.length) out.det = det.map((d) => [port(d[0]), d[1], num(d[2]) ? d[2] : null]);
     return out;
   }
 
@@ -206,7 +213,18 @@
           delete it.addons[slot];
         } else {
           if (!addonAllowed(addonId, slot) || cur === addonId) continue;
+          // le même genre d'addon à l'autre coin : il change de coin, avec son lien
+          const from = slotKeys.find((k) => k !== slot && sameKind((it.addons || {})[k], addonId));
           it.addons = { ...(it.addons || {}), [slot]: addonId };
+          if (from) {
+            delete it.addons[from];
+            const key = addonId <= 2 ? 'btn' : 'sig';
+            const links = it.link?.[key];
+            if (links && links[from] !== undefined) {
+              it.link[key] = { ...links, [slot]: links[from] };
+              delete it.link[key][from];
+            }
+          }
         }
         n++;
       }
@@ -283,6 +301,7 @@
         }),
       cuts: s.cuts.map((k) => k.split('-').map(Number)),
       ids: s.ids,
+      ports: TCO.portLayout,
     };
   }
 
@@ -312,6 +331,8 @@
     };
     const report = { unknown: 0, dropped: 0, addons: 0 };
     const taken = new Set();
+    // panneau d'avant la numérotation du contrôleur : ports à convertir
+    const port = data.ports === TCO.portLayout ? undefined : Ports.moved;
 
     for (const raw of Array.isArray(data.items) ? data.items : []) {
       if (!raw || typeof raw !== 'object') { report.dropped++; continue; }
@@ -324,10 +345,10 @@
       taken.add(key);
       const tid = Number.isInteger(raw.tile) && raw.tile >= 0 && raw.tile < 255 &&
         !state.items.some((i) => i.tid === raw.tile) ? raw.tile : null;
-      state.items.push({ uid: newUid(), id, x, y, rot: normRot(raw.rot), addons: cleanAddons(raw.addons, report), tid, link: cleanLink(raw.link) });
+      state.items.push({ uid: newUid(), id, x, y, rot: normRot(raw.rot), addons: cleanAddons(raw.addons, report), tid, link: cleanLink(raw.link, port) });
     }
     for (const i of state.items) i.tid ??= freeTid(state.items);
-    state.ids = cleanIds(data.ids);
+    state.ids = cleanIds(data.ids, port);
     // anciens fichiers : une coupure partout où l'alimentation change
     state.cuts = Array.isArray(data.cuts)
       ? [...new Set(data.cuts.filter((c) => Array.isArray(c) && c.length === 2 && c.every(Number.isInteger))
@@ -338,7 +359,7 @@
   }
 
   App.model = {
-    getDef, hasDef, getAddonDef, addonAllowed, slotsFor, slotKeys, hasAddons, createEmpty, inBounds, itemAt, findItem, freeCell,
+    getDef, hasDef, getAddonDef, sameKind, addonAllowed, slotsFor, slotKeys, hasAddons, createEmpty, inBounds, itemAt, findItem, freeCell,
     cutKey, cleanIds, countOutside, itemsByUids, clampDelta, findGroupSlot,
     normRot, toInt, serialize, deserialize, mutate,
   };

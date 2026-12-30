@@ -64,22 +64,24 @@ namespace Emu
 
     /* ------------------------------------------------------------- panel */
 
-    // same format as Tco::Tile::get_lights_state()
+    // l1 | l2 << 2 | signal << 4
+    // l1: track or straight branch, l2: diverging branch.
+    // 0 off, 1 red, 2 white, 3 yellow. signal: 0 off, 1 red, 2 green, 3 both
     void set_tile_lights(uint8_t tile_ID, uint16_t state);
 
-    // tiles as Tco::Tile::get_as_compressed(). Returns the tile count, even
+    // tiles as Tile::get_as_compressed(). Returns the tile count, even
     // if max is smaller
     size_t get_board(uint32_t *tiles, size_t max);
 
-    // "cfg" v2 message for Tco::Board::load_config(). Returns its length
+    // "cfg" v3 message, as JSON. Returns its length
     size_t get_config(char *json, size_t max);
 
     // links typed in the "Liens" tab, UINT8_ERROR if none.
-    // corner: same order as Tco::Tile::Corner
+    // a tile has one signal at most
     uint8_t get_switch_port(uint8_t tile_ID);
     uint8_t get_power_port(uint8_t tile_ID);
-    uint8_t get_signal_port(uint8_t tile_ID, uint8_t corner);
-    uint8_t get_signal_number(uint8_t tile_ID, uint8_t corner); // 0 to 2
+    uint8_t get_signal_port(uint8_t tile_ID);
+    uint8_t get_signal_number(uint8_t tile_ID); // 0 to 2
 
     /* --------------------------------------------------------------- log */
 
@@ -90,4 +92,4 @@ namespace Emu
 
 void setup(); // once, when the panel starts running
 void loop(uint32_t now_ms); // every 20 ms of simulated time
-void on_button(uint8_t tile_ID, uint8_t corner, bool pressed);
+void on_button(uint8_t tile_ID, bool pressed); // one button per tile

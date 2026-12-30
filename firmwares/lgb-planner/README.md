@@ -22,14 +22,16 @@ Ajouter :
 - `js/tco/` : l'éditeur de grille, avec ses tuiles dans `js/tco/config.js`.
   Son objet global s'appelle `Tco`, ses réglages `TCO`.
 - `js/tco/board.js` : mots de 32 bits de `Tile::get_as_compressed()`,
-  configuration `cfg` v2 et liens des tuiles.
+  configuration `cfg` v3 et liens des tuiles.
 - `js/tco/links.js` : onglet Liens. `js/tco/running.js` : mode Marche.
 - `js/tco/zones.js` : mode Zones, coupures de voie et alimentation de chaque
   zone. `js/tco/ids.js` : onglet IDs, numéro unique des feux et des capteurs.
   Coupures et numéros sont dans le panneau (`cuts` et `ids`).
 
-Le croisement (tuile 6) est envoyé avec le type 5, la prochaine valeur libre
-de `Tile::Type`. À changer dans `js/tco/board.js` si besoin.
+Une tuile porte au plus un feu et un bouton. Son mot de 32 bits est
+`iiiiiiii tttt ss bb 0000 oo xxxx yyyy 00` : `s` vaut 0 sans feu, 1 s'il sort
+à l'ouest de la tuile, 2 à l'est ; `b` vaut 0 sans bouton, 1 pour le vert, 2
+pour le noir. Ports : alimentations 0 à 5, aiguillages 6 à 11 (`CONFIG.ports`).
 
 ## Matériel simulé
 

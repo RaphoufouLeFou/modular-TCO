@@ -20,8 +20,11 @@ Tco.module({
       const raw = localStorage.getItem(KEY);
       if (raw) {
         found = true;
-        const { state, report } = App.model.deserialize(JSON.parse(raw));
+        const data = JSON.parse(raw);
+        const { state, report } = App.model.deserialize(data);
         App.store.reset(state, { source: 'autosave' });
+        // ports convertis : à réécrire tout de suite
+        if (data.ports !== TCO.portLayout) timer = setTimeout(write, 0);
         if (report.unknown) {
           startupNote = `${report.unknown} item${report.unknown > 1 ? 's' : ''} à l'id inconnu remis à 0`;
         }

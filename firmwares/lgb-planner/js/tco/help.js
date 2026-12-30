@@ -22,7 +22,7 @@ Tco.module({
           el('table', { class: 'shortcuts' }, el('tbody', null, rows)),
           el('ul', { class: 'muted small help-list' },
             el('li', null, 'Glisser une tuile depuis la gauche : la poser · double-clic : pivoter'),
-            el('li', null, "Glisser un addon sur une tuile : il va dans le coin le plus proche (1 ou 3)"),
+            el('li', null, "Glisser un addon sur une tuile : il va dans le coin le plus proche (1 ou 3). Une tuile a au plus un feu et un bouton"),
             el('li', null, 'Glisser sur une case vide : sélection rectangulaire (Maj/Ctrl : ajouter)'),
             el('li', null, 'Maj/Ctrl+clic : ajouter ou retirer un item de la sélection'),
             el('li', null, 'Glisser un item sélectionné : déplacer toute la sélection · lâcher à gauche : supprimer'),

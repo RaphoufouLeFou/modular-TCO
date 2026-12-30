@@ -2,7 +2,7 @@
 // les boutons. L'edition est cachee pendant ce temps.
 
 Tco.running = {
-    states: new Map(),   // tuile : etat de Tile::get_lights_state()
+    states: new Map(),   // tuile : etat des lampes, voir emu.hpp
     colors: ['#6b7076', '#ff3b30', '#ffffff', '#ffc400'],
     layer: null,
 
@@ -49,11 +49,11 @@ Tco.running = {
 
     addon(it, slot, addon)
     {
-        const x = slot === '1' ? 18 : 82, corner = Tco.board.corner(it, slot);
+        const x = slot === '1' ? 18 : 82;
         if (addon <= 2)
             return `<g class="push" tabindex="0" role="button" ` +
                 `aria-label="${addon === 1 ? "Aiguillage" : 'Itinéraire'} ` +
-                `tuile ${it.tid}" data-corner="${corner}">` +
+                `tuile ${it.tid}">` +
                 `<circle cx="${x}" cy="18" r="17" fill="#0000"/>` +
                 `<circle cx="${x}" cy="18" r="11" fill="#a9adb2" ` +
                 `stroke="#7d8288" stroke-width="1.5"/><circle class="cap" ` +
@@ -62,7 +62,7 @@ Tco.running = {
         // vert vers rouge dans le sens de marche
         const angle = { 3: 180, 4: 0, 5: 90, 6: -90 }[addon];
         return `<g transform="translate(${x} 18) rotate(${angle})" ` +
-            `data-signal="${corner}"><rect x="-15" y="-8" width="30" ` +
+            `class="signal"><rect x="-15" y="-8" width="30" ` +
             `height="16" rx="8" fill="#1b1b1b"/><circle class="green" ` +
             `cx="-7" r="5.6"/><circle class="red" cx="7" r="5.6"/></g>`;
     },
@@ -102,9 +102,9 @@ Tco.running = {
                 lamp.setAttribute('stroke', this.colors[light]);
                 lamp.classList.toggle('lit', light > 0);
             }
-        for (const s of g.querySelectorAll('[data-signal]'))
+        for (const s of g.querySelectorAll('.signal'))
         {
-            const aspect = (state >> (4 + 2 * s.dataset.signal)) & 3;
+            const aspect = (state >> 4) & 3;
             s.children[1].setAttribute('fill', aspect & 2 ? '#2fd35a'
                                                           : '#1f4a2a');
             s.children[2].setAttribute('fill', aspect & 1 ? '#ff3b30'
@@ -121,7 +121,7 @@ Tco.running = {
             const push = target.closest('.push');
             const tile = Number(push.parentNode.dataset.tile);
             push.classList.toggle('down', on);
-            Backend.button(tile, Number(push.dataset.corner), on);
+            Backend.button(tile, on);
         };
         const release = () =>
         {

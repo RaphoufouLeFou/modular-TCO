@@ -64,12 +64,10 @@ Tco.module({
                        'Vers l\'ouest'];
         const heading = (it, slot) =>
         {
-            const now = B.direction(it, slot), track = B.sides(it);
-            const list = [0, 1, 2, 3].filter(
-                s => s === now || !track.length || track.includes(s));
+            const now = B.direction(it, slot), exits = B.exits(it);
+            const list = [...new Set([...exits, now])];
             const box = picker('Sens protégé', now, list.map(s => [s,
-                sides[s] + (track.length && !track.includes(s)
-                    ? ' (hors voie)' : '')]), v =>
+                sides[s] + (exits.includes(s) ? '' : ' (impossible)')]), v =>
                 App2.ops.setAddon([it.uid], slot, B.facing_addon(it,
                                                                  Number(v))));
             box.querySelector('option').remove();
@@ -92,7 +90,7 @@ Tco.module({
             });
             return el('label', { class: 'field' }, el('span', {
                 class: 'field-label' }, `ID du bouton ${addon === 1 ? 'noir'
-                    : 'vert'}, coin ${slot}`), input);
+                    : 'vert'}`), input);
         };
 
         const form = it =>
@@ -108,9 +106,6 @@ Tco.module({
             };
             out.push(el('label', { class: 'field' },
                 el('span', { class: 'field-label' }, 'Numéro de tuile'), id));
-            if (B.kind(it.id).missing)
-                out.push(el('p', { class: 'warning' }, 'TcoLib ne connaît ' +
-                    'pas encore cette tuile. Elle est envoyée avec le type 5.'));
             if (B.is_track(it)) out.push(zone(it));
             if (B.is_switch(it))
                 out.push(picker('Moteur', link.sw, boards('motor'), v =>
@@ -122,7 +117,7 @@ Tco.module({
                     out.push(button(it, slot, addon));
                     continue;
                 }
-                out.push(picker(`Feu du coin ${slot}`,
+                out.push(picker('Feu',
                     link.sig?.[slot]?.join('.'), signals(), v =>
                         edit([it], 'Feu', l =>
                         {

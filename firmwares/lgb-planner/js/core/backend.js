@@ -109,9 +109,9 @@ const Backend = {
     },
 
     // bouton du panneau
-    button(tile, corner, pressed)
+    button(tile, pressed)
     {
-        this.call('emu_button', tile, corner, pressed ? 1 : 0);
+        this.call('emu_button', tile, pressed ? 1 : 0);
     },
 
     // ---- memoire ----
@@ -138,8 +138,8 @@ const Backend = {
             tile_lights: (tile, state) => Tco.running?.set(tile, state),
             // what : 0 aiguillage, 1 alimentation, 2 port du feu, 3 feu,
             // 4 a 9 : identifiants uniques, voir Tco.board.link()
-            link: (what, tile, corner) =>
-                board.link(what, tile, corner) ?? none,
+            link: (what, tile, number) =>
+                board.link(what, tile, number) ?? none,
             board: (at, max) =>
             {
                 const words = board.words(), view = this.view();

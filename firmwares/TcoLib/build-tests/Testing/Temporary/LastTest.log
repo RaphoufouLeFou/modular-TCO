@@ -1,0 +1,1263 @@
+Start testing: Dec 29 17:38 CET
+----------------------------------------------------------
+1/63 Testing: tile.round_trip
+1/63 Test: tile.round_trip
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_tile" "round_trip"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"tile.round_trip" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[round_trip]
+  code: Tile::set_from_compressed(), Tile::get_as_compressed()
+  rule: a word gives back the same word
+  ok
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"tile.round_trip" end time: Dec 29 17:38 CET
+"tile.round_trip" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/63 Testing: tile.fields
+2/63 Test: tile.fields
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_tile" "fields"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"tile.fields" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[fields]
+  code: Tile::set_from_compressed()
+  rule: each field is read from its bits
+  ok
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"tile.fields" end time: Dec 29 17:38 CET
+"tile.fields" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/63 Testing: tile.empty
+3/63 Test: tile.empty
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_tile" "empty"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"tile.empty" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[empty]
+  code: Tile::Tile()
+  rule: a blank tile has nothing on it
+  ok
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"tile.empty" end time: Dec 29 17:38 CET
+"tile.empty" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/63 Testing: tile.keeps_config
+4/63 Test: tile.keeps_config
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_tile" "keeps_config"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"tile.keeps_config" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[keeps_config]
+  code: Tile::set_from_compressed()
+  rule: a new word keeps the zone, the signal and the button ID
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"tile.keeps_config" end time: Dec 29 17:38 CET
+"tile.keeps_config" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/63 Testing: parts.first_values
+5/63 Test: parts.first_values
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_parts" "first_values"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"parts.first_values" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[first_values]
+  code: constructors
+  rule: every field has a value from the start
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"parts.first_values" end time: Dec 29 17:38 CET
+"parts.first_values" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/63 Testing: parts.ids
+6/63 Test: parts.ids
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_parts" "ids"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"parts.ids" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[ids]
+  code: constructors, set_id(), get_uid()
+  rule: keeps the given ID, finds a new one if there is none
+  ok
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"parts.ids" end time: Dec 29 17:38 CET
+"parts.ids" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/63 Testing: parts.pair
+7/63 Test: parts.pair
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_parts" "pair"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"parts.pair" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[pair]
+  code: Power::pair_next_to(), Power::set_level()
+  rule: a paired zone gets the same level
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"parts.pair" end time: Dec 29 17:38 CET
+"parts.pair" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/63 Testing: parts.pair_prev
+8/63 Test: parts.pair_prev
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_parts" "pair_prev"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"parts.pair_prev" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[pair_prev]
+  code: Power::pair_prev_to()
+  rule: same thing from the other side
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"parts.pair_prev" end time: Dec 29 17:38 CET
+"parts.pair_prev" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/63 Testing: parts.unpair
+9/63 Test: parts.unpair
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_parts" "unpair"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"parts.unpair" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[unpair]
+  code: Power::unpair_next(), Power::unpair_prev()
+  rule: the two zones are free again
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"parts.unpair" end time: Dec 29 17:38 CET
+"parts.unpair" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/63 Testing: parts.pair_again
+10/63 Test: parts.pair_again
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_parts" "pair_again"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"parts.pair_again" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[pair_again]
+  code: Power::pair_next_to()
+  rule: a zone paired again forgets the one before
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"parts.pair_again" end time: Dec 29 17:38 CET
+"parts.pair_again" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/63 Testing: parts.pair_other
+11/63 Test: parts.pair_other
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_parts" "pair_other"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"parts.pair_other" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[pair_other]
+  code: Power::pair_next_to()
+  rule: a new pair replaces the old one
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"parts.pair_other" end time: Dec 29 17:38 CET
+"parts.pair_other" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/63 Testing: parts.pair_chain
+12/63 Test: parts.pair_chain
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_parts" "pair_chain"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"parts.pair_chain" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[pair_chain]
+  code: Power::set_level()
+  rule: a level only goes to the neighbours
+  ok
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"parts.pair_chain" end time: Dec 29 17:38 CET
+"parts.pair_chain" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/63 Testing: parts.pair_null
+13/63 Test: parts.pair_null
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_parts" "pair_null"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"parts.pair_null" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[pair_null]
+  code: Power::pair_next_to()
+  rule: nullptr does not crash
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"parts.pair_null" end time: Dec 29 17:38 CET
+"parts.pair_null" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/63 Testing: parts.level_limits
+14/63 Test: parts.level_limits
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_parts" "level_limits"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"parts.level_limits" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[level_limits]
+  code: Power::set_level()
+  rule: keeps every level
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"parts.level_limits" end time: Dec 29 17:38 CET
+"parts.level_limits" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/63 Testing: parts.detector
+15/63 Test: parts.detector
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_parts" "detector"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"parts.detector" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[detector]
+  code: Detector
+  rule: keeps its zone and its state
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"parts.detector" end time: Dec 29 17:38 CET
+"parts.detector" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/63 Testing: parts.switch_moves
+16/63 Test: parts.switch_moves
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_parts" "switch_moves"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"parts.switch_moves" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[switch_moves]
+  code: Switch::switch_position()
+  rule: flips, unless it is locked or moving
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"parts.switch_moves" end time: Dec 29 17:38 CET
+"parts.switch_moves" time elapsed: 00:00:00
+----------------------------------------------------------
+
+17/63 Testing: parts.signal_open
+17/63 Test: parts.signal_open
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_parts" "signal_open"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"parts.signal_open" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[signal_open]
+  code: Signal::open(), Signal::close()
+  rule: a closed signal is red
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"parts.signal_open" end time: Dec 29 17:38 CET
+"parts.signal_open" time elapsed: 00:00:00
+----------------------------------------------------------
+
+18/63 Testing: parts.board_zones
+18/63 Test: parts.board_zones
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_parts" "board_zones"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"parts.board_zones" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[board_zones]
+  code: Board, zones
+  rule: each zone has its own status
+  ok
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"parts.board_zones" end time: Dec 29 17:38 CET
+"parts.board_zones" time elapsed: 00:00:00
+----------------------------------------------------------
+
+19/63 Testing: parts.board_wrong_zone
+19/63 Test: parts.board_wrong_zone
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_parts" "board_wrong_zone"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"parts.board_wrong_zone" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[board_wrong_zone]
+  code: Board, zones
+  rule: a zone that does not exist is never free
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"parts.board_wrong_zone" end time: Dec 29 17:38 CET
+"parts.board_wrong_zone" time elapsed: 00:00:00
+----------------------------------------------------------
+
+20/63 Testing: parts.board_tiles
+20/63 Test: parts.board_tiles
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_parts" "board_tiles"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"parts.board_tiles" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[board_tiles]
+  code: Board::get_by_id(), Board::get_at()
+  rule: finds the right tile, or nullptr
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"parts.board_tiles" end time: Dec 29 17:38 CET
+"parts.board_tiles" time elapsed: 00:00:00
+----------------------------------------------------------
+
+21/63 Testing: itinary.signal_side
+21/63 Test: itinary.signal_side
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_itinary" "signal_side"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"itinary.signal_side" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[signal_side]
+  code: Tile::get_signal_exit_side(), Tile::signal_applies()
+  rule: the signal side turns with the tile
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"itinary.signal_side" end time: Dec 29 17:38 CET
+"itinary.signal_side" time elapsed: 00:00:00
+----------------------------------------------------------
+
+22/63 Testing: itinary.next_signal
+22/63 Test: itinary.next_signal
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_itinary" "next_signal"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"itinary.next_signal" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[next_signal]
+  code: Itinary::get_next_signal()
+  rule: finds the same signal as the real track, for each switch position
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"itinary.next_signal" end time: Dec 29 17:38 CET
+"itinary.next_signal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+23/63 Testing: itinary.next_signal_crossing
+23/63 Test: itinary.next_signal_crossing
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_itinary" "next_signal_crossing"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"itinary.next_signal_crossing" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[next_signal_crossing]
+  code: Itinary::get_next_signal(), get_exit()
+  rule: same thing for the ways that use the crossing
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"itinary.next_signal_crossing" end time: Dec 29 17:38 CET
+"itinary.next_signal_crossing" time elapsed: 00:00:00
+----------------------------------------------------------
+
+24/63 Testing: itinary.route
+24/63 Test: itinary.route
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_itinary" "route"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"itinary.route" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[route]
+  code: Itinary::plan(), Itinary::rec()
+  rule: the route goes up to the next signal
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"itinary.route" end time: Dec 29 17:38 CET
+"itinary.route" time elapsed: 00:00:00
+----------------------------------------------------------
+
+25/63 Testing: itinary.route_zones
+25/63 Test: itinary.route_zones
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_itinary" "route_zones"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"itinary.route_zones" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[route_zones]
+  code: Itinary::get_start_zone(), Itinary::get_next_zone()
+  rule: the zone of the signal, then the one after it
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"itinary.route_zones" end time: Dec 29 17:38 CET
+"itinary.route_zones" time elapsed: 00:00:00
+----------------------------------------------------------
+
+26/63 Testing: itinary.waiting_train
+26/63 Test: itinary.waiting_train
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_itinary" "waiting_train"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"itinary.waiting_train" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[waiting_train]
+  code: Itinary::rec()
+  rule: a train waiting at the signal does not block its own route
+  ok
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"itinary.waiting_train" end time: Dec 29 17:38 CET
+"itinary.waiting_train" time elapsed: 00:00:00
+----------------------------------------------------------
+
+27/63 Testing: itinary.occupied_route
+27/63 Test: itinary.occupied_route
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_itinary" "occupied_route"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"itinary.occupied_route" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[occupied_route]
+  code: Itinary::rec()
+  rule: no route to a zone with a train
+  ok
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"itinary.occupied_route" end time: Dec 29 17:38 CET
+"itinary.occupied_route" time elapsed: 00:00:00
+----------------------------------------------------------
+
+28/63 Testing: itinary.reserve
+28/63 Test: itinary.reserve
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_itinary" "reserve"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"itinary.reserve" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[reserve]
+  code: Itinary::reserve(), Itinary::destroy()
+  rule: tiles, switches and next zone, but not the zone of the signal
+  ok
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"itinary.reserve" end time: Dec 29 17:38 CET
+"itinary.reserve" time elapsed: 00:00:00
+----------------------------------------------------------
+
+29/63 Testing: itinary.own_route_is_free
+29/63 Test: itinary.own_route_is_free
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_itinary" "own_route_is_free"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"itinary.own_route_is_free" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[own_route_is_free]
+  code: Itinary::is_plan_free()
+  rule: a signal is not blocked by its own route
+  ok
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"itinary.own_route_is_free" end time: Dec 29 17:38 CET
+"itinary.own_route_is_free" time elapsed: 00:00:00
+----------------------------------------------------------
+
+30/63 Testing: itinary.one_zone
+30/63 Test: itinary.one_zone
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_itinary" "one_zone"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"itinary.one_zone" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[one_zone]
+  code: Itinary::rec()
+  rule: the route stops at the next signal, even in the start zone
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"itinary.one_zone" end time: Dec 29 17:38 CET
+"itinary.one_zone" time elapsed: 00:00:00
+----------------------------------------------------------
+
+31/63 Testing: itinary.no_zone
+31/63 Test: itinary.no_zone
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_itinary" "no_zone"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"itinary.no_zone" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[no_zone]
+  code: Board::is_zone_occupied()
+  rule: no route without power module
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"itinary.no_zone" end time: Dec 29 17:38 CET
+"itinary.no_zone" time elapsed: 00:00:00
+----------------------------------------------------------
+
+32/63 Testing: itinary.board_edge
+32/63 Test: itinary.board_edge
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_itinary" "board_edge"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"itinary.board_edge" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[board_edge]
+  code: Itinary::plan(), Itinary::get_next_signal()
+  rule: a track that leaves the board does not crash
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"itinary.board_edge" end time: Dec 29 17:38 CET
+"itinary.board_edge" time elapsed: 00:00:00
+----------------------------------------------------------
+
+33/63 Testing: logic.green_button
+33/63 Test: logic.green_button
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_logic" "green_button"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"logic.green_button" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[green_button]
+  code: Logic::ButtonPress()
+  rule: a green button opens its signal and lights the route
+  ok
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"logic.green_button" end time: Dec 29 17:38 CET
+"logic.green_button" time elapsed: 00:00:00
+----------------------------------------------------------
+
+34/63 Testing: logic.turned_button
+34/63 Test: logic.turned_button
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_logic" "turned_button"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"logic.turned_button" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[turned_button]
+  code: Logic::ButtonPress()
+  rule: same thing on a turned tile
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"logic.turned_button" end time: Dec 29 17:38 CET
+"logic.turned_button" time elapsed: 00:00:00
+----------------------------------------------------------
+
+35/63 Testing: logic.black_button
+35/63 Test: logic.black_button
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_logic" "black_button"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"logic.black_button" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[black_button]
+  code: Logic::ButtonPress(), Switch::switch_position()
+  rule: a black button flips its switch, unless it is locked
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"logic.black_button" end time: Dec 29 17:38 CET
+"logic.black_button" time elapsed: 00:00:00
+----------------------------------------------------------
+
+36/63 Testing: logic.black_button_with_train
+36/63 Test: logic.black_button_with_train
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_logic" "black_button_with_train"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"logic.black_button_with_train" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[black_button_with_train]
+  code: Logic::ButtonPress()
+  rule: a switch does not move under a train
+  ok
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"logic.black_button_with_train" end time: Dec 29 17:38 CET
+"logic.black_button_with_train" time elapsed: 00:00:00
+----------------------------------------------------------
+
+37/63 Testing: logic.second_press
+37/63 Test: logic.second_press
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_logic" "second_press"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"logic.second_press" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[second_press]
+  code: Logic::ButtonPress(), Signal::close()
+  rule: a second press closes the signal and frees the route
+  ok
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"logic.second_press" end time: Dec 29 17:38 CET
+"logic.second_press" time elapsed: 00:00:00
+----------------------------------------------------------
+
+38/63 Testing: logic.stays_open
+38/63 Test: logic.stays_open
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_logic" "stays_open"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"logic.stays_open" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[stays_open]
+  code: Logic::UpdateSignal(), Itinary::is_plan_free()
+  rule: a signal stays open until the train passes
+  ok
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"logic.stays_open" end time: Dec 29 17:38 CET
+"logic.stays_open" time elapsed: 00:00:00
+----------------------------------------------------------
+
+39/63 Testing: logic.open_in_advance
+39/63 Test: logic.open_in_advance
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_logic" "open_in_advance"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"logic.open_in_advance" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[open_in_advance]
+  code: Itinary::reserve()
+  rule: two signals in a row can be open, in any order
+  ok
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"logic.open_in_advance" end time: Dec 29 17:38 CET
+"logic.open_in_advance" time elapsed: 00:00:00
+----------------------------------------------------------
+
+40/63 Testing: logic.refused
+40/63 Test: logic.refused
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_logic" "refused"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"logic.refused" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[refused]
+  code: Itinary::rec()
+  rule: two routes never share a zone or a tile
+  ok
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"logic.refused" end time: Dec 29 17:38 CET
+"logic.refused" time elapsed: 00:00:00
+----------------------------------------------------------
+
+41/63 Testing: logic.closed_signals
+41/63 Test: logic.closed_signals
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_logic" "closed_signals"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"logic.closed_signals" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[closed_signals]
+  code: Logic::UpdateSignal()
+  rule: a closed signal stays red
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"logic.closed_signals" end time: Dec 29 17:38 CET
+"logic.closed_signals" time elapsed: 00:00:00
+----------------------------------------------------------
+
+42/63 Testing: logic.open_with_train
+42/63 Test: logic.open_with_train
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_logic" "open_with_train"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"logic.open_with_train" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[open_with_train]
+  code: Logic::UpdateSignal()
+  rule: an open signal lets the waiting train go
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"logic.open_with_train" end time: Dec 29 17:38 CET
+"logic.open_with_train" time elapsed: 00:00:00
+----------------------------------------------------------
+
+43/63 Testing: logic.train_ahead
+43/63 Test: logic.train_ahead
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_logic" "train_ahead"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"logic.train_ahead" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[train_ahead]
+  code: Logic::UpdateSignal()
+  rule: a signal is red when a train is in the next zone
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"logic.train_ahead" end time: Dec 29 17:38 CET
+"logic.train_ahead" time elapsed: 00:00:00
+----------------------------------------------------------
+
+44/63 Testing: logic.signal_colors
+44/63 Test: logic.signal_colors
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_logic" "signal_colors"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"logic.signal_colors" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[signal_colors]
+  code: Logic::UpdateSignal()
+  rule: yellow before a closed signal, green before an open one
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"logic.signal_colors" end time: Dec 29 17:38 CET
+"logic.signal_colors" time elapsed: 00:00:00
+----------------------------------------------------------
+
+45/63 Testing: logic.route_power
+45/63 Test: logic.route_power
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_logic" "route_power"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"logic.route_power" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[route_power]
+  code: Logic::ButtonPress(), Power::pair_next_to()
+  rule: the power is on in the zone of the signal and in the next one
+  ok
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"logic.route_power" end time: Dec 29 17:38 CET
+"logic.route_power" time elapsed: 00:00:00
+----------------------------------------------------------
+
+46/63 Testing: logic.power_direction
+46/63 Test: logic.power_direction
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_logic" "power_direction"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"logic.power_direction" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[power_direction]
+  code: Logic::ButtonPress()
+  rule: the sign of the power is the direction of the train
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"logic.power_direction" end time: Dec 29 17:38 CET
+"logic.power_direction" time elapsed: 00:00:00
+----------------------------------------------------------
+
+47/63 Testing: logic.no_power_module
+47/63 Test: logic.no_power_module
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_logic" "no_power_module"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"logic.no_power_module" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[no_power_module]
+  code: Logic::ButtonPress(), Logic::power_from_zone()
+  rule: a zone without power module does not crash
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"logic.no_power_module" end time: Dec 29 17:38 CET
+"logic.no_power_module" time elapsed: 00:00:00
+----------------------------------------------------------
+
+48/63 Testing: logic.no_stop_detector
+48/63 Test: logic.no_stop_detector
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_logic" "no_stop_detector"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"logic.no_stop_detector" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[no_stop_detector]
+  code: Signal::get_stop_det(), Logic::UpdateSignal()
+  rule: a signal without stop detector does not crash
+  ok
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"logic.no_stop_detector" end time: Dec 29 17:38 CET
+"logic.no_stop_detector" time elapsed: 00:00:00
+----------------------------------------------------------
+
+49/63 Testing: logic.other_way_detector
+49/63 Test: logic.other_way_detector
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_logic" "other_way_detector"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"logic.other_way_detector" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[other_way_detector]
+  code: Logic::UpdateSignal()
+  rule: a detector only stops the trains that go to its signal
+  ok
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"logic.other_way_detector" end time: Dec 29 17:38 CET
+"logic.other_way_detector" time elapsed: 00:00:00
+----------------------------------------------------------
+
+50/63 Testing: logic.lookup
+50/63 Test: logic.lookup
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_logic" "lookup"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"logic.lookup" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[lookup]
+  code: Logic::*_from_id(), Logic::power_from_zone()
+  rule: finds the right object, or nullptr
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"logic.lookup" end time: Dec 29 17:38 CET
+"logic.lookup" time elapsed: 00:00:00
+----------------------------------------------------------
+
+51/63 Testing: logic.unknown_tile
+51/63 Test: logic.unknown_tile
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_logic" "unknown_tile"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"logic.unknown_tile" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[unknown_tile]
+  code: Logic::ButtonPress()
+  rule: a wrong tile does nothing
+  ok
+
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"logic.unknown_tile" end time: Dec 29 17:38 CET
+"logic.unknown_tile" time elapsed: 00:00:00
+----------------------------------------------------------
+
+52/63 Testing: train.no_press
+52/63 Test: train.no_press
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_train" "no_press"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"train.no_press" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[no_press]
+  code: Logic::ButtonPress(), Logic::UpdateSignal()
+  rule: a train does not move before a closed signal
+  ok
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"train.no_press" end time: Dec 29 17:38 CET
+"train.no_press" time elapsed: 00:00:00
+----------------------------------------------------------
+
+53/63 Testing: train.next_signal_stops
+53/63 Test: train.next_signal_stops
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_train" "next_signal_stops"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"train.next_signal_stops" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[next_signal_stops]
+  code: Logic::ButtonPress(), Logic::UpdateSignal()
+  rule: a train goes to the next signal and stops before it
+  ok
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"train.next_signal_stops" end time: Dec 29 17:38 CET
+"train.next_signal_stops" time elapsed: 00:00:00
+----------------------------------------------------------
+
+54/63 Testing: train.long_train
+54/63 Test: train.long_train
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_train" "long_train"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"train.long_train" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[long_train]
+  code: Logic::ButtonPress(), Logic::UpdateSignal()
+  rule: the last cars do not stop a train that is leaving
+  ok
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"train.long_train" end time: Dec 29 17:38 CET
+"train.long_train" time elapsed: 00:00:00
+----------------------------------------------------------
+
+55/63 Testing: train.green_way
+55/63 Test: train.green_way
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_train" "green_way"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"train.green_way" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[green_way]
+  code: Logic::ButtonPress(), Logic::UpdateSignal()
+  rule: a train does not stop at an open signal
+  ok
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"train.green_way" end time: Dec 29 17:38 CET
+"train.green_way" time elapsed: 00:00:00
+----------------------------------------------------------
+
+56/63 Testing: train.power_off_behind
+56/63 Test: train.power_off_behind
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_train" "power_off_behind"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"train.power_off_behind" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[power_off_behind]
+  code: Logic::ButtonPress(), Logic::UpdateSignal()
+  rule: the power is off in the zone that the train left
+  ok
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"train.power_off_behind" end time: Dec 29 17:38 CET
+"train.power_off_behind" time elapsed: 00:00:00
+----------------------------------------------------------
+
+57/63 Testing: train.comes_back
+57/63 Test: train.comes_back
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_train" "comes_back"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"train.comes_back" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[comes_back]
+  code: Logic::ButtonPress(), Logic::UpdateSignal()
+  rule: a train that waits at a signal can go back
+  ok
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"train.comes_back" end time: Dec 29 17:38 CET
+"train.comes_back" time elapsed: 00:00:00
+----------------------------------------------------------
+
+58/63 Testing: train.cancelled
+58/63 Test: train.cancelled
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_train" "cancelled"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"train.cancelled" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[cancelled]
+  code: Logic::ButtonPress(), Logic::UpdateSignal()
+  rule: a train stops at a signal closed before it arrives
+  ok
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"train.cancelled" end time: Dec 29 17:38 CET
+"train.cancelled" time elapsed: 00:00:00
+----------------------------------------------------------
+
+59/63 Testing: train.two_trains
+59/63 Test: train.two_trains
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_train" "two_trains"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"train.two_trains" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[two_trains]
+  code: Power pairs, Logic::UpdateSignal()
+  rule: a train that stops does not change the other one
+  ok
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"train.two_trains" end time: Dec 29 17:38 CET
+"train.two_trains" time elapsed: 00:00:00
+----------------------------------------------------------
+
+60/63 Testing: train.long_run
+60/63 Test: train.long_run
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_train" "long_run"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"train.long_run" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[long_run]
+  code: all of Logic
+  rule: two trains run for a long time without any problem
+  ok
+
+<end of output>
+Test time =   0.50 sec
+----------------------------------------------------------
+Test Passed.
+"train.long_run" end time: Dec 29 17:38 CET
+"train.long_run" time elapsed: 00:00:00
+----------------------------------------------------------
+
+61/63 Testing: leaks.tile
+61/63 Test: leaks.tile
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_tile" "round_trip"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"leaks.tile" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[round_trip]
+  code: Tile::set_from_compressed(), Tile::get_as_compressed()
+  rule: a word gives back the same word
+  ok
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"leaks.tile" end time: Dec 29 17:38 CET
+"leaks.tile" time elapsed: 00:00:00
+----------------------------------------------------------
+
+62/63 Testing: leaks.route
+62/63 Test: leaks.route
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_itinary" "route"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"leaks.route" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[route]
+  code: Itinary::plan(), Itinary::rec()
+  rule: the route goes up to the next signal
+  ok
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"leaks.route" end time: Dec 29 17:38 CET
+"leaks.route" time elapsed: 00:00:00
+----------------------------------------------------------
+
+63/63 Testing: leaks.button
+63/63 Test: leaks.button
+Command: "/home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests/test_logic" "second_press"
+Directory: /home/raphou/document/github/modular-TCO/firmwares/TcoLib/build-tests
+"leaks.button" start time: Dec 29 17:38 CET
+Output:
+----------------------------------------------------------
+[second_press]
+  code: Logic::ButtonPress(), Signal::close()
+  rule: a second press closes the signal and frees the route
+  ok
+
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"leaks.button" end time: Dec 29 17:38 CET
+"leaks.button" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 29 17:38 CET

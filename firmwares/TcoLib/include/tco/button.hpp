@@ -11,13 +11,21 @@ class Button
 public:
     enum class Type : uint8_t
     {
+        None = 0,
         Green_Button,
         Black_Button,
     };
 
+    Type get_type() const;
+    void set_type(Type t);
+
+    void set_id(uint8_t id);
+    uint8_t get_id() const;
+
+
 private:
-    Type type_;
-    uint8_t id_;
+    Type type_ = Type::None;
+    uint8_t id_ = UINT8_ERROR;
 };
 
 #endif // _BUTTON_H_

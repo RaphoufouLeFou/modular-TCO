@@ -70,4 +70,5 @@ const TCO = {
   saveFileName: 'panneau.json',
   fileFormat: 'grid-editor',
   fileVersion: 2,
+  portLayout: 6,       // alimentations 0 à 5, aiguillages 6 à 11
 };

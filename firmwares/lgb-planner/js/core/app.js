@@ -39,7 +39,7 @@ const App = {
     {
         const { width: w, height: h } = CONFIG.terrain;
         return ({
-            format: 5,
+            format: 6,
             name: 'Circuit sans nom',
             next: 1,
             terrain: { outline: [[0, 0], [w, 0], [w, h], [0, h]],
@@ -66,6 +66,11 @@ const App = {
         if (format < 3) this.upgrade_trains();
         if (format < 4) this.upgrade_heights(base);
         if (format < 5) this.upgrade_signals();
+        if (format < 6)
+        {
+            this.state.moved_ports = Ports.renumber();
+            this.state.format = 6;
+        }
         Trains.live.clear();
         this.past = [];
         this.index = -1;
